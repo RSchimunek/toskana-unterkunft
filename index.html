@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unterkunft Toskana 2027</title>
+<meta name="robots" content="noindex">
+
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#1d2329; --muted:#6b7280; --line:#e5e1d8; --accent:#1F4E78;
+          --ok:#1b7f4b; --warn:#b45309; --bad:#b91c1c; --star:#e0a100; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink);
+         font-size:15px; line-height:1.4; }
+  header { background:var(--accent); color:#fff; padding:14px 16px 12px; }
+  header h1 { margin:0; font-size:19px; }
+  header p { margin:2px 0 0; font-size:13px; opacity:.85; }
+  main { max-width:760px; margin:0 auto; padding:12px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .box h2 { margin:0 0 8px; font-size:16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 3px; }
+  input[type=text], input[type=url], textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px;
+         font-size:15px; font-family:inherit; background:#fff; }
+  textarea { min-height:60px; resize:vertical; }
+  button { font:inherit; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff;
+           padding:9px 14px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  .msg { font-size:14px; margin-top:8px; }
+  .msg.ok { color:var(--ok); } .msg.err { color:var(--bad); } .msg.warn { color:var(--warn); }
+  .toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:4px 0 10px; font-size:14px; }
+  .toolbar select { padding:6px; border-radius:6px; border:1px solid var(--line); font:inherit; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+  .card.out { opacity:.55; }
+  .card .top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+  .card h3 { margin:0; font-size:16px; }
+  .card .sub { color:var(--muted); font-size:13px; margin-top:2px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px; }
+  .chip { font-size:12.5px; background:#f1efe9; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+  .chip.red { background:#fde8e8; color:var(--bad); } .chip.green { background:#e6f4ec; color:var(--ok); }
+  .chip.blue { background:#e5eef7; color:var(--accent); }
+  .score { text-align:right; min-width:74px; }
+  .score .big { font-size:18px; font-weight:600; color:var(--star); }
+  .score .small { font-size:12px; color:var(--muted); }
+  details { margin-top:6px; } summary { cursor:pointer; color:var(--accent); font-size:14px; }
+  .ki { font-size:14px; background:#f7f9fc; border-left:3px solid var(--accent); padding:6px 9px; margin:6px 0; }
+  .ki .lbl { font-weight:600; font-size:12.5px; color:var(--accent); margin-bottom:2px; }
+  .ki .w { color:var(--warn); font-size:13px; margin-top:4px; }
+  .ki .w summary { color:var(--warn); font-size:13px; }
+  .ki .w ul { margin:4px 0 0 18px; padding:0; }
+  .ki .w li { margin:2px 0; }
+  .kinote { font-size:13px; color:var(--muted); background:#f4f3ef; border-radius:6px; padding:5px 9px; margin:6px 0; }
+  .rate { border-top:1px dashed var(--line); margin-top:8px; padding-top:8px; }
+  .stars { display:inline-flex; gap:2px; }
+  .stars button { background:none; border:none; color:#c9c4b8; font-size:26px; padding:0 2px; line-height:1; }
+  .stars button.on { color:var(--star); }
+  .veto { display:inline-flex; align-items:center; gap:6px; margin-left:10px; font-size:14px; color:var(--bad); }
+  .rlist { font-size:13.5px; margin:6px 0 0; padding:0; list-style:none; }
+  .rlist li { padding:3px 0; border-bottom:1px solid #f0ede6; }
+  a { color:var(--accent); }
+  .hint { font-size:12.5px; color:var(--muted); }
+  header a { color:#fff; font-size:13px; opacity:.9; }
+  .seg { display:inline-flex; border:1px solid var(--accent); border-radius:8px; overflow:hidden; }
+  .seg button { border:none; border-radius:0; background:#fff; color:var(--accent); padding:6px 12px; }
+  .seg button.on { background:var(--accent); color:#fff; }
+  .tblwrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  table.t { border-collapse:collapse; font-size:13.5px; min-width:900px; width:100%; }
+  table.t th, table.t td { padding:7px 8px; border-bottom:1px solid #eeeae2; text-align:left; vertical-align:top; white-space:nowrap; }
+  table.t td.wrap { white-space:normal; min-width:180px; }
+  table.t th { background:#f1efe9; font-weight:600; position:sticky; top:0; }
+  table.t th.sortable { cursor:pointer; color:var(--accent); }
+  table.t th.sortable.on::after { content:" ▾"; }
+  table.t td.num, table.t th.num { text-align:right; }
+  table.t th:first-child, table.t td:first-child { position:sticky; left:0; z-index:1; }
+  table.t td:first-child { background:inherit; }
+  table.t tbody tr { cursor:pointer; background:#fff; }
+  table.t tbody tr:hover { background:#f7f9fc; }
+  table.t tbody tr.out { color:#9a9a9a; }
+  table.t .red { color:var(--bad); font-weight:600; }
+  .card.flash { outline:3px solid var(--star); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Unterkunft Toskana 2027</h1>
+  <p>29.05.–05.06.2027 · 14 Personen · max. ~1 h bis Bibbiena</p>
+  <p id="sheetlinkbox" style="display:none"><a id="sheetlink" target="_blank" rel="noopener noreferrer">Gesamttabelle (Google Sheet) ↗</a></p>
+</header>
+<main>
+  <div class="box">
+    <label for="me">Dein Name</label>
+    <input id="me" type="text" maxlength="40" placeholder="z. B. Pauli" autocomplete="nickname">
+    <div class="hint">Wird nur auf diesem Gerät gemerkt und bei deinen Vorschlägen und Bewertungen angezeigt.</div>
+  </div>
+
+  <div class="box">
+    <h2>Unterkunft vorschlagen</h2>
+    <label for="url">Link (Airbnb, Casamundo, Booking, …)</label>
+    <input id="url" type="url" maxlength="2000" placeholder="https://…">
+    <div id="dup" class="msg"></div>
+    <label for="titel">Name der Unterkunft (optional)</label>
+    <input id="titel" type="text" maxlength="120">
+    <label for="komm">Warum gefällt sie dir? (optional)</label>
+    <textarea id="komm" maxlength="500"></textarea>
+    <div style="margin-top:10px"><button id="send">Vorschlag senden</button></div>
+    <div id="sendmsg" class="msg"></div>
+    <div class="hint" style="margin-top:6px">Doppelte Links werden erkannt. Neue Vorschläge bekommen innerhalb weniger Minuten einen KI-Vorcheck; Preis und Verfügbarkeit werden danach noch von Hand geprüft.</div>
+  </div>
+
+  <div class="toolbar">
+    <span class="seg"><button type="button" id="vcards">Karten</button><button type="button" id="vtable">Tabelle</button></span>
+    <span>Sortieren:</span>
+    <select id="sort">
+      <option value="status">Status &amp; Preis</option>
+      <option value="stars">Bewertung der Gruppe</option>
+      <option value="ki">KI-Score</option>
+      <option value="price">Preis pro Person</option>
+      <option value="drive">Fahrzeit</option>
+      <option value="new">Neueste zuerst</option>
+    </select>
+    <button class="ghost" id="reload">Aktualisieren</button>
+    <span id="stand" class="hint"></span>
+  </div>
+  <div id="list"><div class="box">Lade …</div></div>
+</main>
+
+<script>
+// Brücke: Läuft die Seite außerhalb von Google (GitHub Pages), werden die Server-Funktionen
+// per fetch ohne Google-Anmeldung aufgerufen (vermeidet den Safari-/Konto-Fehler von script.google.com).
+(function () {
+  if (window.google && google.script && google.script.run) return;
+  var API = 'https://script.google.com/macros/s/AKfycbxU25tKPsm7qQu_amN-jWvldQowJmCnAOZ90kOKqiKnXGcMLNTtkx0HBg3aArivFMxe/exec';
+  function call(fn, arg) {
+    var req = fn === 'getData'
+      ? fetch(API + '?api=data', {credentials: 'omit', redirect: 'follow'})
+      : fetch(API, {method: 'POST', credentials: 'omit', redirect: 'follow',
+          headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: fn, arg: arg})});
+    return req.then(function (r) { if (!r.ok) throw new Error('Server antwortet mit ' + r.status); return r.json(); })
+      .then(function (res) { if (res && res.__error) throw new Error(res.__error); return res; });
+  }
+  function runner(ok, fail) {
+    var o = {
+      withSuccessHandler: function (f) { return runner(f, fail); },
+      withFailureHandler: function (f) { return runner(ok, f); }
+    };
+    ['getData', 'checkLink', 'submitLink', 'saveRating'].forEach(function (n) {
+      o[n] = function (a) {
+        call(n, a).then(function (res) { if (ok) ok(res); })
+          .catch(function (e) { if (fail) fail(e); else console.error(e); });
+      };
+    });
+    return o;
+  }
+  window.google = {script: {run: runner(null, null)}};
+})();
+
+var DATA = {candidates: [], ratings: []};
+var ORDER = {'Favorit':0,'Shortlist':1,'in Prüfung':2,'neu':3,'offen':3,'ausgeschlossen':5};
+var $ = function (id) { return document.getElementById(id); };
+
+function el(tag, attrs, text) {
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) {
+    if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
+  });
+  if (text !== undefined && text !== null) e.textContent = String(text);
+  return e;
+}
+function euro(v) { return (v === '' || v === null || isNaN(Number(v))) ? '' : Math.round(Number(v)).toLocaleString('de-DE') + ' €'; }
+function me() { return $('me').value.trim(); }
+function kiUnreadable(c) { return /nicht lesbar/i.test(c.kiStatus || ''); }
+function hasKiScore(c) { return !kiUnreadable(c) && c.kiScore !== '' && c.kiScore !== null && c.kiScore !== undefined; }
+
+$('me').value = localStorage.getItem('toskana-name') || '';
+$('me').addEventListener('change', function () { localStorage.setItem('toskana-name', me()); render(); });
+
+function load() {
+  $('stand').textContent = 'lädt …';
+  google.script.run.withSuccessHandler(function (d) {
+      DATA = d; $('stand').textContent = 'Stand ' + d.stand;
+      if (/^https:\/\/docs\.google\.com\//.test(d.sheetUrl || '')) { $('sheetlink').href = d.sheetUrl; $('sheetlinkbox').style.display = ''; }
+      render(); })
+    .withFailureHandler(function (e) { $('list').textContent = 'Fehler beim Laden: ' + e.message; }).getData();
+}
+
+function aggr(nr) {
+  var rs = DATA.ratings.filter(function (r) { return r.nr === nr; });
+  var st = rs.filter(function (r) { return r.sterne > 0; });
+  var avg = st.length ? st.reduce(function (s, r) { return s + r.sterne; }, 0) / st.length : 0;
+  return {list: rs, avg: avg, n: st.length, vetos: rs.filter(function (r) { return r.veto; })};
+}
+
+function render() {
+  var sort = $('sort').value;
+  var cs = DATA.candidates.slice();
+  cs.sort(function (a, b) {
+    var oa = ORDER.hasOwnProperty(a.status) ? ORDER[a.status] : 3, ob = ORDER.hasOwnProperty(b.status) ? ORDER[b.status] : 3;
+    var outA = a.status === 'ausgeschlossen' ? 1 : 0, outB = b.status === 'ausgeschlossen' ? 1 : 0;
+    if (outA !== outB) return outA - outB;
+    var pa = Number(a.preisPP) || 1e9, pb = Number(b.preisPP) || 1e9;
+    if (sort === 'stars') { var x = aggr(b.nr).avg - aggr(a.nr).avg; if (x) return x; return pa - pb; }
+    if (sort === 'ki') return (hasKiScore(b) ? Number(b.kiScore) : 0) - (hasKiScore(a) ? Number(a.kiScore) : 0);
+    if (sort === 'price') return pa - pb;
+    if (sort === 'drive') return (Number(a.fahrzeit) || 999) - (Number(b.fahrzeit) || 999);
+    if (sort === 'new') return b.nr - a.nr;
+    if (oa !== ob) return oa - ob;
+    return pa - pb;
+  });
+  var list = $('list');
+  list.textContent = '';
+  $('vcards').className = VIEW === 'cards' ? 'on' : '';
+  $('vtable').className = VIEW === 'table' ? 'on' : '';
+  if (VIEW === 'table') { list.appendChild(table(cs)); return; }
+  cs.forEach(function (c) { list.appendChild(card(c)); });
+}
+
+var VIEW = localStorage.getItem('toskana-view') || 'cards';
+function setView(v) { VIEW = v; localStorage.setItem('toskana-view', v); render(); }
+
+function table(cs) {
+  var cols = [
+    {h: 'Nr', f: function (c) { return c.nr; }, sort: 'new', num: true},
+    {h: 'Name', f: function (c) { return c.name; }, wrap: true},
+    {h: 'Ort', f: function (c) { return c.ort; }, wrap: true},
+    {h: 'Fahrzeit', f: function (c) { return c.fahrzeit !== '' ? c.fahrzeit + ' min' : ''; }, sort: 'drive', num: true,
+      cls: function (c) { return Number(c.fahrzeit) > 60 ? 'red' : ''; }},
+    {h: '€ p. P.', f: function (c) { return euro(c.preisPP); }, sort: 'price', num: true},
+    {h: 'Gesamt', f: function (c) { return euro(c.preis); }, num: true},
+    {h: 'Schlafz.', f: function (c) { return c.sz; }, num: true},
+    {h: 'Bäder', f: function (c) { return String(c.baeder).replace('.', ','); }, num: true},
+    {h: 'Pool', f: function (c) { return c.pool; }},
+    {h: 'Frei', f: function (c) { return c.verfuegbar; }},
+    {h: 'Status', f: function (c) { return c.status; }, sort: 'status'},
+    {h: 'KI', f: function (c) { return hasKiScore(c) ? c.kiScore + '/10' : (kiUnreadable(c) ? '–' : ''); }, sort: 'ki', num: true},
+    {h: '★ Ø', f: function (c) { var a = aggr(c.nr); return a.n ? a.avg.toFixed(1).replace('.', ',') + ' (' + a.n + ')' : ''; }, sort: 'stars', num: true},
+    {h: 'Veto', f: function (c) { return aggr(c.nr).vetos.map(function (r) { return r.name; }).join(', '); },
+      cls: function () { return 'red'; }},
+    {h: 'Link', link: true}
+  ];
+  var wrap = el('div', {class: 'tblwrap'});
+  var t = el('table', {class: 't'});
+  var thead = el('thead'), tr = el('tr');
+  cols.forEach(function (col) {
+    var th = el('th', {class: (col.sort ? 'sortable' : '') + (col.sort === $('sort').value ? ' on' : '') + (col.num ? ' num' : '')}, col.h);
+    if (col.sort) th.addEventListener('click', function () { $('sort').value = col.sort; render(); });
+    tr.appendChild(th);
+  });
+  thead.appendChild(tr); t.appendChild(thead);
+  var tb = el('tbody');
+  cs.forEach(function (c) {
+    var r = el('tr', {class: c.status === 'ausgeschlossen' ? 'out' : ''});
+    cols.forEach(function (col) {
+      var td = el('td', {class: (col.wrap ? 'wrap' : '') + (col.num ? ' num' : '') + (col.cls ? ' ' + col.cls(c) : '')});
+      if (col.link) {
+        if (/^https:\/\//i.test(c.url || '')) {
+          var a = el('a', {href: c.url, target: '_blank', rel: 'noopener noreferrer'}, 'Öffnen ↗');
+          a.addEventListener('click', function (e) { e.stopPropagation(); });
+          td.appendChild(a);
+        }
+      } else td.textContent = String(col.f(c) == null ? '' : col.f(c));
+      r.appendChild(td);
+    });
+    r.addEventListener('click', function () {
+      setView('cards');
+      var k = document.getElementById('card-' + c.nr);
+      if (k) { k.scrollIntoView({behavior: 'smooth', block: 'start'}); k.classList.add('flash'); setTimeout(function () { k.classList.remove('flash'); }, 1800); }
+    });
+    tb.appendChild(r);
+  });
+  t.appendChild(tb); wrap.appendChild(t);
+  var w = el('div');
+  w.appendChild(wrap);
+  w.appendChild(el('div', {class: 'hint', style: 'margin-top:6px'}, 'Tippe auf eine Zeile, um zur Karte mit Details und Bewertung zu springen. Spaltenköpfe in Blau sortieren.'));
+  return w;
+}
+
+function card(c) {
+  var a = aggr(c.nr);
+  var d = el('div', {class: 'card' + (c.status === 'ausgeschlossen' ? ' out' : ''), id: 'card-' + c.nr});
+  var top = el('div', {class: 'top'});
+  var left = el('div');
+  left.appendChild(el('h3', null, c.nr + ' · ' + c.name));
+  left.appendChild(el('div', {class: 'sub'}, [c.ort, c.plattform, c.von ? 'von ' + c.von : ''].filter(Boolean).join(' · ')));
+  top.appendChild(left);
+  var sc = el('div', {class: 'score'});
+  sc.appendChild(el('div', {class: 'big'}, a.n ? '★ ' + a.avg.toFixed(1).replace('.', ',') : '★ –'));
+  sc.appendChild(el('div', {class: 'small'}, a.n + (a.n === 1 ? ' Stimme' : ' Stimmen') + (a.vetos.length ? ' · ' + a.vetos.length + ' Veto' : '')));
+  top.appendChild(sc);
+  d.appendChild(top);
+
+  var chips = el('div', {class: 'chips'});
+  var chip = function (t, cls) { if (t) chips.appendChild(el('span', {class: 'chip' + (cls ? ' ' + cls : '')}, t)); };
+  chip(c.status, c.status === 'ausgeschlossen' ? 'red' : (c.status === 'Shortlist' || c.status === 'Favorit' ? 'green' : 'blue'));
+  if (c.preisPP !== '') chip(euro(c.preisPP) + ' p. P.');
+  if (c.preis !== '') chip(euro(c.preis) + ' gesamt');
+  if (c.fahrzeit !== '') chip(c.fahrzeit + ' min bis Bibbiena', Number(c.fahrzeit) > 60 ? 'red' : '');
+  if (c.sz !== '') chip(c.sz + ' Schlafz.' + (c.baeder !== '' ? ' · ' + String(c.baeder).replace('.', ',') + ' Bäder' : ''));
+  if (c.pool === 'Ja') chip('Pool');
+  if (c.verfuegbar === 'ja') chip('frei im Zeitraum', 'green');
+  if (c.verfuegbar === 'nein') chip('nicht frei', 'red');
+  if (hasKiScore(c)) chip('KI ' + c.kiScore + '/10', 'blue');
+  d.appendChild(chips);
+  if (a.vetos.length) d.appendChild(el('div', {class: 'msg err'}, 'Veto von: ' + a.vetos.map(function (r) { return r.name; }).join(', ')));
+
+  if (kiUnreadable(c)) {
+    d.appendChild(el('div', {class: 'kinote'}, 'KI konnte die Seite nicht lesen – Angaben aus manueller Prüfung.'));
+  } else if (c.kiText) {
+    var ki = el('div', {class: 'ki'});
+    ki.appendChild(el('div', {class: 'lbl'}, 'KI-Einschätzung'));
+    ki.appendChild(el('div', null, c.kiText));
+    var warns = String(c.kiWarn || '').split(' · ').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (warns.length) {
+      var wd = el('details', {class: 'w'});
+      wd.appendChild(el('summary', null, 'Zu beachten (' + warns.length + ')'));
+      var ul = el('ul');
+      warns.forEach(function (w) { ul.appendChild(el('li', null, w)); });
+      wd.appendChild(ul);
+      ki.appendChild(wd);
+    }
+    d.appendChild(ki);
+  } else if (c.kiStatus === 'wartet' || c.kiStatus === 'läuft') {
+    d.appendChild(el('div', {class: 'kinote'}, 'KI-Vorcheck ' + (c.kiStatus === 'läuft' ? 'läuft gerade …' : 'folgt in wenigen Minuten …')));
+  }
+
+  var det = el('details');
+  det.appendChild(el('summary', null, 'Details'));
+  var addLine = function (label, v) { if (v) { var p = el('div', {class: 'sub'}); p.appendChild(el('b', null, label + ': ')); p.appendChild(document.createTextNode(String(v))); det.appendChild(p); } };
+  addLine('Freizeit', c.freizeit); addLine('Storno', c.storno); addLine('Notizen', c.notizen);
+  addLine('Alleinstehend', c.allein); addLine('Rasen', c.rasen);
+  if (a.list.length) {
+    var ul = el('ul', {class: 'rlist'});
+    a.list.forEach(function (r) {
+      ul.appendChild(el('li', null, r.name + ': ' + (r.sterne ? '★'.repeat(r.sterne) : '') + (r.veto ? ' VETO' : '') + (r.kommentar ? ' – ' + r.kommentar : '')));
+    });
+    det.appendChild(ul);
+  }
+  d.appendChild(det);
+  if (/^https:\/\//i.test(c.url || '')) {
+    var quick = el('div', {class: 'sub', style: 'margin-top:4px'});
+    quick.appendChild(el('a', {href: c.url, target: '_blank', rel: 'noopener noreferrer'}, 'Unterkunft öffnen ↗'));
+    d.appendChild(quick);
+  }
+
+  // eigene Bewertung
+  var mine = a.list.filter(function (r) { return me() && r.name.toLowerCase().trim() === me().toLowerCase(); })[0];
+  var rate = el('div', {class: 'rate'});
+  var state = {sterne: mine ? mine.sterne : 0, veto: mine ? mine.veto : false};
+  var stars = el('span', {class: 'stars'});
+  var btns = [];
+  for (var i = 1; i <= 5; i++) (function (i) {
+    var b = el('button', {type: 'button', 'aria-label': i + ' Sterne'}, '★');
+    b.addEventListener('click', function () { state.sterne = state.sterne === i ? 0 : i; paint(); });
+    btns.push(b); stars.appendChild(b);
+  })(i);
+  var vlab = el('label', {class: 'veto'});
+  var vbox = el('input', {type: 'checkbox'}); vbox.checked = state.veto;
+  vbox.addEventListener('change', function () { state.veto = vbox.checked; });
+  vlab.appendChild(vbox); vlab.appendChild(document.createTextNode('Veto – geht für mich nicht'));
+  var kom = el('input', {type: 'text', maxlength: '500', placeholder: 'Kommentar (optional)', style: 'margin-top:6px'});
+  kom.value = mine ? mine.kommentar : '';
+  var save = el('button', {type: 'button', style: 'margin-top:6px'}, mine ? 'Bewertung ändern' : 'Bewerten');
+  var rmsg = el('div', {class: 'msg'});
+  function paint() { btns.forEach(function (b, k) { b.className = k < state.sterne ? 'on' : ''; }); }
+  paint();
+  save.addEventListener('click', function () {
+    if (!me()) { rmsg.className = 'msg err'; rmsg.textContent = 'Bitte oben deinen Namen eintragen.'; $('me').focus(); return; }
+    localStorage.setItem('toskana-name', me());
+    save.disabled = true;
+    google.script.run.withSuccessHandler(function (r) {
+      save.disabled = false; rmsg.className = 'msg ' + (r.ok ? 'ok' : 'err'); rmsg.textContent = r.msg; if (r.ok) setTimeout(load, 600);
+    }).withFailureHandler(function (e) { save.disabled = false; rmsg.className = 'msg err'; rmsg.textContent = e.message; })
+      .saveRating({nr: c.nr, name: me(), sterne: state.sterne, veto: state.veto, kommentar: kom.value});
+  });
+  rate.appendChild(stars); rate.appendChild(vlab); rate.appendChild(kom); rate.appendChild(save); rate.appendChild(rmsg);
+  d.appendChild(rate);
+  return d;
+}
+
+// Dubletten-Prüfung beim Eingeben
+var dupTimer = null;
+$('url').addEventListener('input', function () {
+  clearTimeout(dupTimer);
+  var u = $('url').value.trim();
+  $('dup').textContent = '';
+  if (!/^https?:\/\//i.test(u)) return;
+  dupTimer = setTimeout(function () {
+    google.script.run.withSuccessHandler(function (r) {
+      if (!r.ok) { $('dup').className = 'msg err'; $('dup').textContent = r.msg; return; }
+      if (r.duplicate) { $('dup').className = 'msg warn'; $('dup').textContent = 'Schon vorhanden: Nr. ' + r.nr + ' ' + r.name + ' (' + r.status + ')'; }
+      else { $('dup').className = 'msg ok'; $('dup').textContent = 'Neu – noch nicht in der Liste (' + r.plattform + ').'; }
+    }).checkLink(u);
+  }, 600);
+});
+
+$('send').addEventListener('click', function () {
+  var m = $('sendmsg');
+  if (!me()) { m.className = 'msg err'; m.textContent = 'Bitte oben deinen Namen eintragen.'; $('me').focus(); return; }
+  localStorage.setItem('toskana-name', me());
+  $('send').disabled = true; m.className = 'msg'; m.textContent = 'Wird gespeichert …';
+  google.script.run.withSuccessHandler(function (r) {
+    $('send').disabled = false;
+    m.className = 'msg ' + (r.ok ? 'ok' : (r.duplicate ? 'warn' : 'err')); m.textContent = r.msg;
+    if (r.ok) { $('url').value = ''; $('titel').value = ''; $('komm').value = ''; $('dup').textContent = ''; load(); }
+  }).withFailureHandler(function (e) { $('send').disabled = false; m.className = 'msg err'; m.textContent = e.message; })
+    .submitLink({von: me(), url: $('url').value, titel: $('titel').value, kommentar: $('komm').value});
+});
+
+$('sort').addEventListener('change', render);
+$('vcards').addEventListener('click', function () { setView('cards'); });
+$('vtable').addEventListener('click', function () { setView('table'); });
+$('reload').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>
